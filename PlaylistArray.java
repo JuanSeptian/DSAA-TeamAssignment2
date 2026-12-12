@@ -108,6 +108,41 @@ public class PlaylistArray {
             System.out.println("Lagu tidak ditemukan!");
         }
     }
+
+    // Mengurutakan lagu berdasarkan durasi secara ascending dengan Bubble Sort
+    public void urutkanLaguBerdasarkanDurasi() {
+        if (jumlahLagu == 0) {
+            System.out.println("Playlist masih kosong, tidak ada lagunya untuk diurut.");
+        } else {
+            // Menampilkan daftar lagu sebelum diurutkan (sesuai soal karena diminta view before-after)
+            System.out.println("=== SEBELUM DIURUTKAN ===\n");
+            for (int i = 0; i < jumlahLagu; i++) {
+                System.out.println("Lagu ke-" + (i + 1));
+                playlist[i].tampilkanInfo();
+                System.out.println();
+            }
+
+            // Proses Bubble Sort untuk membandingkan durasi lagu yang berseblahan
+            for (int i = 0; i < jumlahLagu - 1; i++) {
+                for (int j = 0; j < jumlahLagu - 1 - i; j++) {
+                    // Kemudan apabilla durasi lagu dikiri lebih besar maka posisinya ditukar
+                    if (playlist[j].getDurasi() > playlist[j + 1].getDurasi()) {
+                        Lagu temp = playlist[j];
+                        playlist[j] = playlist[j + 1];
+                        playlist[j + 1] = temp;
+                    }
+                }
+            }
+
+            // Menampilkan daftar lagu sesudah diurutkan berdasarkan durasi (sesuai soal karena diminta view before-after)
+            System.out.println("=== SESUDAH DIURUTKAN ===\n");
+            for (int i = 0; i < jumlahLagu; i++) {
+                System.out.println("Lagu ke-" + (i + 1));
+                playlist[i].tampilkanInfo();
+                System.out.println();
+            }
+        }
+    }
     
     // Menampilkan pilihan menu playlist
     public void tampilkanMenu() {
@@ -116,7 +151,8 @@ public class PlaylistArray {
                 + "2. Tambah lagu baru\n"
                 + "3. Hapus lagu berdasarkan judul\n"
                 + "4. Cari lagu berdasarkan judul\n"
-                + "5. Keluar\n"
+                + "5. Urutkan lagu berdasarkan durasi\n"
+                + "6. Keluar\n"
                 + "\n"
                 + "Pilih menu : ");
     }
@@ -147,6 +183,9 @@ public class PlaylistArray {
                     cariLagu(); // Searching
                     break;
                 case 5:
+                    urutkanLaguBerdasarkanDurasi(); // Sorting
+                    break;
+                case 6:
                     System.out.println("Terima kasih telah menggunakan program kami:>");
                     break;
                 default:
@@ -154,7 +193,7 @@ public class PlaylistArray {
                     break;
             }
 
-        } while (menuYangDipilih != 5); // Mengulang menu sampai user memilih keluar
+        } while (menuYangDipilih != 6); // Mengulang menu sampai user memilih keluar
     }
     
     // Menjalankan program playlist musik
