@@ -19,7 +19,7 @@ Misalnya, playlist berisi 6 lagu dengan judul berbeda. Untuk menghapus lagu kedu
 
 Pada method `urutkanLaguBerdasarkanDurasi()`, pengurutan lagu berdasarkan durasi dari yang paling pendek ke paling panjang dilakukan menggunakan algoritma Bubble Sort. Algoritma ini termasuk dalam kategori **O(n²)** karena menggunakan dua perulangan bersarang (nested loop).
 
-Perulangan luar (`i`) berjalan sebanyak `n - 1` kali untuk mengatur jumlah tahap pengurutan. Di dalam setiap tahap tersebut, perulangan dalam (`j`) berjalan dari indeks `0` sampai `n - 1 - i` untuk membandingkan durasi dua lagu yang bersebelahan dan menukar posisinya jika urutan belum sesuai.
+Perulangan luar (`i`) berjalan sebanyak `n - 1` kali untuk mengatur jumlah tahap pengurutan. Di dalam setiap tahap tersebut, perulangan dalam (`j`) berjalan dari indeks `0` sampai `n - 2 - i` (kondisi `j < n - 1 - i`) untuk membandingkan durasi dua lagu yang bersebelahan dan menukar posisinya jika urutan belum sesuai.
 
 Jika dihitung jumlah perbandingan yang terjadi pada seluruh tahap, maka total perbandingannya adalah:
 
