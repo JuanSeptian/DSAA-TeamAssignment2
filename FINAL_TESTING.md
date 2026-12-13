@@ -30,6 +30,6 @@ Pengujian awal menemukan InputMismatchException saat input menu atau durasi beru
 
 ## Catatan pengumpulan
 
-- Delapan file screenshot pengujian anggota tersimpan di folder screenshots. Screenshot awal dibuat sebelum integrasi sorting, sehingga nomor menu keluar dapat berbeda dari versi final. Isi gambar belum diaudit ulang.
+- Delapan screenshot telah diperiksa secara visual dan menunjukkan insertion, traversal, searching, deletion, batas kapasitas, menu tidak valid, keluar, serta sorting sebelum/sesudah. Screenshot 01–07 dibuat sebelum integrasi sorting (menu keluar nomor 5); screenshot 08 menunjukkan menu final dengan sorting nomor 5 dan keluar nomor 6. Untuk konsistensi tampilan pada laporan akhir, disarankan mengambil ulang screenshot 01–07 dari program final.
 - Identitas kelompok (nama, NIM, kelas) harus dilengkapi pada header file Java versi pengumpulan LMS. Data lengkap belum dikonfirmasi; jangan menerbitkan NIM anggota tanpa persetujuan mereka di repository publik.
 - File Java, laporan analisis kompleksitas, screenshot, serta link GitHub perlu diunggah ke LMS sesuai instruksi tugas. Pengujian ini bukan bukti bahwa tugas telah diunggah ke LMS.
